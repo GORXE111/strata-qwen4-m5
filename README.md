@@ -1,5 +1,7 @@
 # strata-qwen4-m5
 
+![Qwen4-35B-A3B on a 16 GB MacBook Air](assets/hero.png)
+
 **Full-precision-equivalent Qwen4-35B-A3B on a 16 GB fanless MacBook Air (M5): 192K context + vision, zero-loss speculative decoding.**
 
 [中文说明见下方](#中文说明)
@@ -22,7 +24,15 @@ Weights (≈50 GB, ready to run): **[huggingface.co/Linyang787878/Qwen4-35B-A3B-
 
 Speculative decoding (DFlash2, 40K-token Q4_0 draft head) is exact: every token is verified by the full model, and greedy outputs are byte-identical to plain decoding.
 
-![6-axis radar](docs/qwen4_radar_comparison.png)
+![Benchmarks](assets/benchmarks.png)
+
+![Speed](assets/speed.png)
+
+## How 22.6 GB of experts fit in 16 GB
+
+The hottest experts are kept in an 8 GB GPU arena (4,471 of 10,240); the rest are read from the internal SSD when the router asks for them, about 0.6 ms per 2 MB expert. In steady decoding 93–97% of expert reads hit memory, and the next layer's predicted experts are prefetched while the current layer computes.
+
+![Memory layout](assets/memory.png)
 
 ## What changed vs upstream Strata (v12 → v16)
 
@@ -58,7 +68,8 @@ Building the engine from source instead of using `bin/strata`: see `engine/` (CM
 | `configs/` | serve configs (templates filled by `install.sh`) |
 | `scripts/` | `install.sh`, `run-qwen4.sh` |
 | `bench/` | KL held-out gate tool and reference, 6-axis benchmark suite scripts |
-| `docs/` | engineering log, headroom review, radar report, raw results |
+| `docs/` | engineering log, headroom review, radar report, raw results; `docs/figures/make_figures.py` regenerates `assets/` |
+| `assets/` | the figures used in this README and on Hugging Face |
 
 ## Licenses
 
@@ -69,7 +80,9 @@ Building the engine from source instead of using `bin/strata`: see `engine/` (CM
 
 ## 中文说明
 
-在 **16GB 无风扇 MacBook Air（M5）** 上运行**完整 22.6 GB 专家**的 Qwen4-35B-A3B：192K 上下文 + 看图，投机解码零智商损失。
+在 **16GB 无风扇 MacBook Air（M5）** 上运行**完整 22.6 GB 专家**的 Qwen4-35B-A3B：192K 上下文 + 看图，投机解码零智商损失。图表与上方英文部分共用（`assets/`）。
+
+- **原理**：最热的 4,471 个专家常驻 8 GB GPU 专家池，其余按需从内置 SSD 读取（每个 2 MB 专家约 0.6 ms），稳态 93–97% 的专家读取命中内存。
 
 - **智力**：六维均分 **90.4%**（GPQA 86.7%、AIME 2025-I 13/15、LiveCodeBench 80.0%、LiveBench 100%、工程代理 88.9%、192K 长文 + 看图 100%）。697-token 留出集对比基准 **KL = 0.00000000**。
 - **速度**：默认 DFlash2 档，数学约 27、代码编辑约 26–28、写新代码约 18–19 tok/s；4K 预填充约 260–270 tok/s；加载后空闲显存 531 MiB。
