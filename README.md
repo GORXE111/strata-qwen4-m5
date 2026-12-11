@@ -1,91 +1,138 @@
+<div align="center">
+
 # strata-qwen4-m5
+
+**Run the full Qwen4-35B-A3B — all 22.6 GB of experts — on a 16 GB MacBook Air.**
+192K context · image input · lossless speculative decoding · one command to start
+
+[![Weights on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-Qwen4--35B--A3B--Strata--M5--16GB-yellow)](https://huggingface.co/Linyang787878/Qwen4-35B-A3B-Strata-M5-16GB)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Weights: Apache-2.0](https://img.shields.io/badge/weights-Apache--2.0-green)](NOTICE)
+![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-16%20GB-black?logo=apple)
+
+English · [简体中文](README.zh-CN.md)
 
 ![Qwen4-35B-A3B on a 16 GB MacBook Air](assets/hero.png)
 
-**Full-precision-equivalent Qwen4-35B-A3B on a 16 GB fanless MacBook Air (M5): 192K context + vision, zero-loss speculative decoding.**
+</div>
 
-[中文说明见下方](#中文说明)
+## Why this exists
 
-This repo is a tuned fork of the [Strata](https://github.com/Niko1221/Strata) Metal engine (MIT) plus the configs, launcher, benchmarks and reports for running the **complete 22.6 GB Balanced expert set** of [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) on a 16 GB machine by streaming experts from the internal SSD.
+Qwen4-35B-A3B is a mixture-of-experts model: only ~3B parameters are active per token, but the expert weights alone are 22.6 GB — more than a 16 GB Mac can hold. The usual answer is a smaller, more aggressively compressed variant, which costs quality.
 
-Weights (≈50 GB, ready to run): **[huggingface.co/Linyang787878/Qwen4-35B-A3B-Strata-M5-16GB](https://huggingface.co/Linyang787878/Qwen4-35B-A3B-Strata-M5-16GB)**
+This project keeps the **complete Balanced expert set** and streams it: the hottest experts live in an 8 GB GPU arena, the rest are read from the internal SSD the moment the router asks for them. A tuned fork of the [Strata](https://github.com/Niko1221/Strata) Metal engine makes that fast enough for daily use — and every speed-up is **lossless**: outputs are bit-identical to the reference build.
 
-## Results (MacBook Air M5, 16 GB, 10-core GPU, zero sudo)
+## Results
 
-| | Value |
+Measured on a MacBook Air M5 (16 GB unified memory, 10-core GPU, fanless), zero sudo.
+
+| | |
 |---|---|
-| Context / modalities | 196,608 tokens (192K) + image input |
-| Quality vs the v12.1 reference build | 697-token held-out set: **KL = 0.00000000, Top-1 = 100%, Top-5 = 100%** |
-| 6-axis benchmark average | **90.4%** — GPQA Diamond 86.7% (BF16 card: 86.9%), AIME 2025-I 86.7% (13/15), LiveCodeBench 80.0% (BF16: 76.3%), LiveBench reasoning+language 100%, agent/engineering 88.9%, 192K needle + chart QA 100% |
-| Decode, DFlash2 mode (default) | AIME math ≈ 27 tok/s · code edit ≈ 26–28 · new code ≈ 18–19 · Chinese prose ≈ 18–19 |
-| Decode, plain mode (`--192k`) | new code ≈ 19–20 tok/s |
-| Prefill | 4K ≈ 260–270 tok/s, 64K ≈ 265 tok/s |
-| Free GPU memory after load | 531 MiB (DFlash2) / 578 MiB (plain) |
-
-Speculative decoding (DFlash2, 40K-token Q4_0 draft head) is exact: every token is verified by the full model, and greedy outputs are byte-identical to plain decoding.
+| **Context** | 196,608 tokens (192K) + image input |
+| **Benchmarks** | 6-axis average **90.4%** — within one question of the BF16 model card on GPQA and AIME, above it on LiveCodeBench |
+| **Lossless** | 697-token held-out set vs the reference build: **KL = 0.00000000**, Top-1 = Top-5 = 100% |
+| **Decode** (default) | math ≈ 27 tok/s · code edit ≈ 26 · new code ≈ 18 · prose ≈ 19 |
+| **Prefill** | ≈ 250–270 tok/s from 4K to 64K prompts |
+| **Memory headroom** | 531 MiB of GPU memory still free after loading |
 
 ![Benchmarks](assets/benchmarks.png)
 
+| Benchmark | Score | BF16 model card |
+|---|---:|---:|
+| GPQA Diamond | 86.7% (26/30) | 86.9% |
+| AIME 2025-I (`effort=high`) | 86.7% (13/15) | 93.3% |
+| LiveCodeBench | 80.0% (12/15) | 76.3% |
+| LiveBench reasoning + language | 100% (16/16) | — |
+| Agent / engineering tasks | 88.9% (8/9) | — |
+| 192K needle + chart QA | 100% (9/9) | — |
+
 ![Speed](assets/speed.png)
 
-## How 22.6 GB of experts fit in 16 GB
+The default mode uses **DFlash2 speculative decoding**: a small drafter proposes several tokens and the full model verifies them in one pass, so the output never changes. It pays off when drafts are usually right (math, code edits: 89–92% accepted). For free-form writing, the plain mode (`--192k`) is just as fast.
 
-The hottest experts are kept in an 8 GB GPU arena (4,471 of 10,240); the rest are read from the internal SSD when the router asks for them, about 0.6 ms per 2 MB expert. In steady decoding 93–97% of expert reads hit memory, and the next layer's predicted experts are prefetched while the current layer computes.
+## Quick start
 
-![Memory layout](assets/memory.png)
+**Requirements**
 
-## What changed vs upstream Strata (v12 → v16)
+- Apple Silicon Mac with **16 GB** or more unified memory
+- About **55 GB free on the internal SSD** — experts are streamed from disk, so an external drive will be slower
+- The upstream [Strata](https://github.com/Niko1221/Strata) runtime, installed once (it provides the serve front-end and the vision component)
+- The Hugging Face CLI: `brew install huggingface-cli`
 
-- `bal5` MoE kernels with zero threadgroup memory; MRU expert recycling during prefill; 512-row prompt chunks (4K prefill 92.6 → 250 tok/s).
-- Q5_0 dense weights + Q6_K LM head with a `raw_opt` fix (KL vs lossless Q8 halved, no speed cost).
-- DFlash2 drafter with a Q4_0 40K head, FP16 KV, no lineage log (273 MiB), per-token top-k expert prefetch.
-- Compact-register Q6_K / Q5_0 multi-token GEMV (−21% / −14%), GPU-first post-signal prefetch, O(1) slot reuse.
-- v16: row-grouped compact `gr_down` (−20%), fused current/next-layer router GEMV, prompt-kernel warm-up at start.
-
-Full engineering log with every accepted and rejected experiment: [docs/PLAN-balanced192k-turbo.md](docs/PLAN-balanced192k-turbo.md). Headroom analysis: [docs/REVIEW-v16-headroom.md](docs/REVIEW-v16-headroom.md). The engine diff against upstream: [patches/m5-16gb-v16.patch](patches/m5-16gb-v16.patch).
-
-## Install
-
-Requirements: Apple Silicon Mac with 16 GB+ unified memory, ~55 GB free on the **internal** SSD (experts are streamed from disk), macOS with Metal, and the upstream [Strata](https://github.com/Niko1221/Strata) runtime installed once (it provides the serve front-end and the vision component).
+**Install and run**
 
 ```bash
-git clone https://github.com/GORXE111/strata-qwen4-m5.git && cd strata-qwen4-m5
-./scripts/install.sh                 # downloads ~50 GB from Hugging Face, installs the engine to ~/strata-qwen4-m5
-~/strata-qwen4-m5/run-qwen4.sh       # default: DFlash2 mode;  --192k plain;  --192k-high effort=high;  --stop;  --status
+git clone https://github.com/GORXE111/strata-qwen4-m5.git
+cd strata-qwen4-m5
+./scripts/install.sh              # downloads ~50 GB of weights, installs the engine to ~/strata-qwen4-m5
+~/strata-qwen4-m5/run-qwen4.sh    # starts the server (about 20 s, then a 15 s background warm-up)
 ```
 
-OpenAI-compatible API: `http://127.0.0.1:8080/v1`, model `qwen4-35b-a3b-balanced` (Anthropic-compatible API and web UI on `http://127.0.0.1:8080`).
+**Use it**
 
-Building the engine from source instead of using `bin/strata`: see `engine/` (CMake, the Metal backend under `engine/metal`).
+Any OpenAI-compatible client works:
+
+```bash
+curl http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' -d '{
+  "model": "qwen4-35b-a3b-balanced",
+  "messages": [{"role": "user", "content": "Write a lock-free SPSC ring buffer in C++20."}]
+}'
+```
+
+An Anthropic-compatible API and a web UI are served at `http://127.0.0.1:8080`.
+
+**Modes**
+
+| Command | Mode | Best for |
+|---|---|---|
+| `run-qwen4.sh` | DFlash2 speculative decoding (default) | math, code edits, agents |
+| `run-qwen4.sh --192k` | plain decoding | free-form writing, long prefill |
+| `run-qwen4.sh --192k-high` | plain, `reasoning_effort=high` by default | competition math |
+| `run-qwen4.sh --stop` / `--status` | stop the server / health check | |
+
+## How it works
+
+![How 22.6 GB of experts fit in 16 GB](assets/memory.png)
+
+- **Expert streaming.** 4,471 of the 10,240 experts stay resident on the GPU, chosen by a usage profile and then managed by LRU. A miss costs about 0.6 ms per 2 MB expert from the SSD; in steady decoding 93–97% of expert reads hit memory.
+- **Prefetch.** While layer *l* computes, the router of layer *l + 1* is applied to the same hidden state, and the experts it predicts are fetched in the background.
+- **Lossless speed-ups.** Every kernel change is checked bit for bit: same accumulation order, same results. Every release must pass a held-out KL gate (KL = 0) and byte-identical greedy outputs on code, edit, prose and math prompts.
+
+### What changed vs upstream Strata
+
+| Version | Change | Effect |
+|---|---|---|
+| v12 | MoE kernels with no threadgroup memory, MRU expert recycling during prefill, 512-row prompt chunks | 4K prefill 93 → 250 tok/s |
+| v12.1 | Q5_0 dense weights + Q6_K LM head, `raw_opt` fix | dense-weight error halved at the same speed |
+| v14 | DFlash2 drafter (Q4_0 40K-token head, FP16 KV), per-token expert prefetch | math decode ≈ 17 → 25 tok/s |
+| v15 | compact-register Q6_K / Q5_0 GEMV, GPU-first prefetch, smaller drafter (273 MiB) | code edit +23% |
+| v16 | row-grouped `gr_down`, fused router GEMV, prompt-kernel warm-up | first long prompt 16 s → 3 s |
+
+The full engineering log, including every experiment that was rejected and why, is in [docs/PLAN-balanced192k-turbo.md](docs/PLAN-balanced192k-turbo.md). [docs/REVIEW-v16-headroom.md](docs/REVIEW-v16-headroom.md) analyses where the remaining time goes and what is left to gain.
+
+## Limitations
+
+- Tested on one machine: MacBook Air M5, 16 GB. Other Apple Silicon Macs should work but have not been measured.
+- The Air has no fan: after an hour or more of continuous load it throttles (decode up to ~7% slower, long prefill more).
+- Weights must be on the internal SSD; expert streaming is bandwidth-bound.
+- The dense weights are Q5_0 (Q6_K LM head) and the experts use Strata's Balanced mixed-precision format. "Lossless" refers to the engine optimizations, not to the quantization itself.
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
 | `engine/` | Strata source tree with the v16 changes (MIT, © Niko1221 and the Strata contributors) |
-| `bin/strata` | prebuilt arm64 engine (v16) |
-| `runtime/metal/` | Metal kernel sources the engine compiles at start (must sit beside the binary) |
-| `configs/` | serve configs (templates filled by `install.sh`) |
+| `bin/strata` | prebuilt arm64 engine |
+| `runtime/metal/` | Metal kernel sources compiled at start; must sit beside the binary |
+| `configs/` | server configs (templates filled in by `install.sh`) |
 | `scripts/` | `install.sh`, `run-qwen4.sh` |
-| `bench/` | KL held-out gate tool and reference, 6-axis benchmark suite scripts |
-| `docs/` | engineering log, headroom review, radar report, raw results; `docs/figures/make_figures.py` regenerates `assets/` |
-| `assets/` | the figures used in this README and on Hugging Face |
+| `bench/` | KL held-out gate and reference, 6-axis benchmark suite |
+| `docs/` | engineering log, headroom review, raw results, figure script |
+| `assets/` | figures used here and on Hugging Face |
+| `patches/` | the engine diff against upstream Strata |
 
-## Licenses
+## Credits and license
 
-- Code in this repo: MIT (see `LICENSE`); `engine/` keeps its upstream MIT license.
-- Model weights (Hugging Face repo): Apache-2.0, derived from Qwen/Qwen4-35B-A3B, strata-engine/Qwen4-35B-A3B-Strata and RadixArk/Qwen4-35B-A3B-Dflash2 (all Apache-2.0). See `NOTICE`.
-
----
-
-## 中文说明
-
-在 **16GB 无风扇 MacBook Air（M5）** 上运行**完整 22.6 GB 专家**的 Qwen4-35B-A3B：192K 上下文 + 看图，投机解码零智商损失。图表与上方英文部分共用（`assets/`）。
-
-- **原理**：最热的 4,471 个专家常驻 8 GB GPU 专家池，其余按需从内置 SSD 读取（每个 2 MB 专家约 0.6 ms），稳态 93–97% 的专家读取命中内存。
-
-- **智力**：六维均分 **90.4%**（GPQA 86.7%、AIME 2025-I 13/15、LiveCodeBench 80.0%、LiveBench 100%、工程代理 88.9%、192K 长文 + 看图 100%）。697-token 留出集对比基准 **KL = 0.00000000**。
-- **速度**：默认 DFlash2 档，数学约 27、代码编辑约 26–28、写新代码约 18–19 tok/s；4K 预填充约 260–270 tok/s；加载后空闲显存 531 MiB。
-- **安装**：先装一次上游 [Strata](https://github.com/Niko1221/Strata) 运行时，然后执行 `./scripts/install.sh`（会从 Hugging Face 下载约 50 GB 权重），再运行 `~/strata-qwen4-m5/run-qwen4.sh`。
-- **接口**：OpenAI 兼容 `http://127.0.0.1:8080/v1`，模型名 `qwen4-35b-a3b-balanced`。
-- 完整研发记录（每个采纳和否决的实验）见 [docs/PLAN-balanced192k-turbo.md](docs/PLAN-balanced192k-turbo.md)，剩余空间评估见 [docs/REVIEW-v16-headroom.md](docs/REVIEW-v16-headroom.md)。
+- **Code** in this repository: MIT ([LICENSE](LICENSE)). `engine/` keeps its upstream MIT license.
+- **Weights** ([Hugging Face](https://huggingface.co/Linyang787878/Qwen4-35B-A3B-Strata-M5-16GB)): Apache-2.0, derived from [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), [strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata) and [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2). Details in [NOTICE](NOTICE).
+- Built on the [Strata](https://github.com/Niko1221/Strata) engine by Niko1221 and contributors.
