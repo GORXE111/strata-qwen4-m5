@@ -1,0 +1,295 @@
+{
+  "cfg": "/tmp/aime25_q5_cfg.json",
+  "model": "qwen4-35b-a3b-balanced",
+  "protocol": {
+    "effort": "high",
+    "max_tokens": 32768,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "stream": true
+  },
+  "items": [
+    {
+      "idx": 0,
+      "gt": "70",
+      "score": 1.0,
+      "boxed": [
+        "70"
+      ],
+      "ct": 556,
+      "pt": 81,
+      "dt": 27.9,
+      "tps": 19.9,
+      "eng_tps": 21.2,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 694,
+      "reason_len": 279,
+      "content_tail": ""
+    },
+    {
+      "idx": 1,
+      "gt": "588",
+      "score": 1.0,
+      "boxed": [
+        "588"
+      ],
+      "ct": 12942,
+      "pt": 191,
+      "dt": 824.4,
+      "tps": 15.7,
+      "eng_tps": 15.7,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 1539,
+      "reason_len": 26681,
+      "content_tail": ""
+    },
+    {
+      "idx": 2,
+      "gt": "16",
+      "score": 1.0,
+      "boxed": [
+        "16"
+      ],
+      "ct": 1024,
+      "pt": 160,
+      "dt": 69.3,
+      "tps": 14.78,
+      "eng_tps": 15.3,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 971,
+      "reason_len": 910,
+      "content_tail": ""
+    },
+    {
+      "idx": 3,
+      "gt": "117",
+      "score": 1.0,
+      "boxed": [
+        "51",
+        "117"
+      ],
+      "ct": 1375,
+      "pt": 105,
+      "dt": 87.6,
+      "tps": 15.71,
+      "eng_tps": 16.0,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 1097,
+      "reason_len": 1613,
+      "content_tail": ""
+    },
+    {
+      "idx": 4,
+      "gt": "279",
+      "score": 1.0,
+      "boxed": [
+        "279"
+      ],
+      "ct": 5653,
+      "pt": 123,
+      "dt": 367.7,
+      "tps": 15.37,
+      "eng_tps": 15.5,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 2069,
+      "reason_len": 9210,
+      "content_tail": ""
+    },
+    {
+      "idx": 5,
+      "gt": "504",
+      "score": 1.0,
+      "boxed": [
+        "504"
+      ],
+      "ct": 751,
+      "pt": 134,
+      "dt": 52.7,
+      "tps": 14.24,
+      "eng_tps": 14.8,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 1180,
+      "reason_len": 495,
+      "content_tail": ""
+    },
+    {
+      "idx": 6,
+      "gt": "821",
+      "score": 1.0,
+      "boxed": [
+        "821"
+      ],
+      "ct": 6726,
+      "pt": 169,
+      "dt": 458.7,
+      "tps": 14.66,
+      "eng_tps": 14.7,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 1998,
+      "reason_len": 18358,
+      "content_tail": ""
+    },
+    {
+      "idx": 7,
+      "gt": "77",
+      "score": 1.0,
+      "boxed": [
+        "77"
+      ],
+      "ct": 1054,
+      "pt": 146,
+      "dt": 82.3,
+      "tps": 12.81,
+      "eng_tps": 13.2,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 1126,
+      "reason_len": 1184,
+      "content_tail": ""
+    },
+    {
+      "idx": 8,
+      "gt": "62",
+      "score": 1.0,
+      "boxed": [
+        "62"
+      ],
+      "ct": 5768,
+      "pt": 148,
+      "dt": 370.7,
+      "tps": 15.56,
+      "eng_tps": 15.7,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 1904,
+      "reason_len": 8687,
+      "content_tail": ""
+    },
+    {
+      "idx": 9,
+      "gt": "81",
+      "score": 1.0,
+      "boxed": [
+        "81"
+      ],
+      "ct": 7817,
+      "pt": 290,
+      "dt": 490.5,
+      "tps": 15.94,
+      "eng_tps": 16.0,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 2115,
+      "reason_len": 17208,
+      "content_tail": ""
+    },
+    {
+      "idx": 10,
+      "gt": "259",
+      "score": 1.0,
+      "boxed": [
+        "259"
+      ],
+      "ct": 10631,
+      "pt": 247,
+      "dt": 678.8,
+      "tps": 15.66,
+      "eng_tps": 15.7,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 1943,
+      "reason_len": 19322,
+      "content_tail": ""
+    },
+    {
+      "idx": 11,
+      "gt": "510",
+      "score": 1.0,
+      "boxed": [
+        "510"
+      ],
+      "ct": 6324,
+      "pt": 155,
+      "dt": 397.0,
+      "tps": 15.93,
+      "eng_tps": 16.0,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 1769,
+      "reason_len": 13651,
+      "content_tail": ""
+    },
+    {
+      "idx": 12,
+      "gt": "204",
+      "score": 0.0,
+      "boxed": [
+        "229"
+      ],
+      "ct": 10628,
+      "pt": 127,
+      "dt": 679.6,
+      "tps": 15.64,
+      "eng_tps": 15.7,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 2098,
+      "reason_len": 30266,
+      "content_tail": "\n## Adding it up\n\nPairs of segments:\n\n* Two diameters: $1$ pair, crossing with probability $1$ → $1$\n* Diameter–chord: $2\\cdot 25 = 50$ pairs, probability $\\tfrac23$ → $\\tfrac{100}{3}$\n* Chord–chord: $\\binom{25}{2}=300$ pairs, probability $\\tfrac59$ → $\\tfrac{500}{3}$\n\n$$E[I] = 1 + \\frac{100}{3} + \\frac{500}{3} = 1 + 200 = 201.$$\n\nTherefore\n\n$$E[\\text{regions}] = 28 + 201 = 229.$$\n\n$$\\boxed{229}$$"
+    },
+    {
+      "idx": 13,
+      "gt": "60",
+      "score": 1.0,
+      "boxed": [
+        "60"
+      ],
+      "ct": 25668,
+      "pt": 176,
+      "dt": 1666.3,
+      "tps": 15.4,
+      "eng_tps": 15.4,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 2231,
+      "reason_len": 41551,
+      "content_tail": ""
+    },
+    {
+      "idx": 14,
+      "gt": "735",
+      "score": 0.0,
+      "boxed": [
+        "807"
+      ],
+      "ct": 25774,
+      "pt": 118,
+      "dt": 1609.9,
+      "tps": 16.01,
+      "eng_tps": 16.01,
+      "finish_reason": "stop",
+      "err": null,
+      "content_len": 2397,
+      "reason_len": 52788,
+      "content_tail": "\\equiv\\pm1\\pmod 9$, each is a cube mod 81, giving exactly **2** choices of $v$ mod 27 per $u$. So $18\\cdot2\\cdot 81=2916$ pairs $(u,v)$, times $27$ choices of $w$:\n$$3\\cdot 2916\\cdot 27 = 236196.$$\n\nAll mixed cases like {A,B,·},{A,C,·},{B,C,·},{B,C,D} fail since the sum then has valuation $<7$.\n\n## Total\n\n$$N = 19683+39366+118098+118098+39366+236196 = 570807$$\n\n$$N \\equiv \\boxed{807} \\pmod{1000}$$"
+    }
+  ],
+  "free_vram_mib": 578,
+  "gguf": "",
+  "summary": {
+    "completed": 15,
+    "total": 15,
+    "correct": 13.0,
+    "pct": 86.67,
+    "avg_tps": 15.6,
+    "tot_ct": 122691,
+    "tot_dt": 7863.4
+  }
+}

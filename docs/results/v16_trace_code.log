@@ -1,0 +1,25 @@
+[0]  prompt 63 tokens = 0 reused + 63 read in 2331 ms (27.0 tok/s), 320 generated in 18026 ms (17.8 tok/s), drafts accepted 159 of 229, 1 checkpoints
+[1]  prompt 379 tokens = 0 reused + 379 read in 16309 ms (23.2 tok/s), 320 generated in 13132 ms (24.4 tok/s), drafts accepted 270 of 289, 1 checkpoints
+[2]  prompt 70 tokens = 0 reused + 70 read in 1745 ms (40.1 tok/s), 320 generated in 16639 ms (19.2 tok/s), drafts accepted 183 of 244, 1 checkpoints
+[3]  prompt 61 tokens = 0 reused + 61 read in 2168 ms (28.1 tok/s), 320 generated in 14020 ms (22.8 tok/s), drafts accepted 202 of 245, 1 checkpoints
+[4]  prompt 74 tokens = 0 reused + 74 read in 1926 ms (38.4 tok/s), 320 generated in 18426 ms (17.4 tok/s), drafts accepted 124 of 164, 1 checkpoints
+[5]  prompt 70 tokens = 0 reused + 70 read in 1693 ms (41.4 tok/s), 320 generated in 16782 ms (19.1 tok/s), drafts accepted 154 of 248, 1 checkpoints
+[6]  prompt 173 tokens = 0 reused + 173 read in 2171 ms (79.7 tok/s), 320 generated in 15184 ms (21.1 tok/s), drafts accepted 174 of 211, 1 checkpoints
+[7]  prompt 55 tokens = 0 reused + 55 read in 1966 ms (28.0 tok/s), 320 generated in 11408 ms (28.1 tok/s), drafts accepted 228 of 273, 1 checkpoints
+   strata metal sx_stream: class[0] 1360 KiB -> L1 972 + L2 0 / 2400 (40% RAM)
+   strata metal sx_stream: class[1] 1744 KiB -> L1 1966 + L2 0 / 4320 (46% RAM)
+   strata metal sx_stream: class[2] 2128 KiB -> L1 527 + L2 0 / 1120 (47% RAM)
+   strata metal sx_stream: class[3] 2384 KiB -> L1 616 + L2 0 / 1680 (37% RAM)
+   strata metal sx_stream: class[4] 2640 KiB -> L1 389 + L2 0 / 720 (54% RAM)
+   strata metal sx_stream: 100 decode steps: hit 93.0% (l2 0.0%, pref 6.2%), miss 41.8/step (86.0 MB/step), cut wait 28.42 ms/step
+   strata metal sx_stream: 200 decode steps: hit 92.3% (l2 0.0%, pref 6.0%), miss 49.8/step (101.5 MB/step), cut wait 31.26 ms/step
+   strata metal sx_stream: 300 decode steps: hit 92.3% (l2 0.0%, pref 5.6%), miss 53.9/step (108.7 MB/step), cut wait 32.03 ms/step
+   strata metal sx_stream: 400 decode steps: hit 92.4% (l2 0.0%, pref 5.6%), miss 53.1/step (107.6 MB/step), cut wait 31.73 ms/step
+   strata metal sx_stream: 500 decode steps: hit 92.7% (l2 0.0%, pref 5.3%), miss 49.9/step (101.4 MB/step), cut wait 29.99 ms/step
+   strata metal sx_stream: 600 decode steps: hit 93.0% (l2 0.0%, pref 5.2%), miss 45.4/step (92.4 MB/step), cut wait 27.64 ms/step
+   strata metal sx_stream: 700 decode steps: hit 93.1% (l2 0.0%, pref 5.1%), miss 42.7/step (87.5 MB/step), cut wait 26.39 ms/step
+   strata metal sx_stream: 800 decode steps: hit 93.3% (l2 0.0%, pref 4.9%), miss 41.1/step (84.1 MB/step), cut wait 25.59 ms/step
+   strata metal sx_stream: 900 decode steps: hit 93.5% (l2 0.0%, pref 4.8%), miss 39.8/step (81.6 MB/step), cut wait 25.16 ms/step
+   strata metal sx_stream: 1000 decode steps: hit 93.5% (l2 0.0%, pref 4.7%), miss 39.2/step (80.4 MB/step), cut wait 24.87 ms/step
+   strata metal sx_stream: 1100 decode steps: hit 93.6% (l2 0.0%, pref 4.7%), miss 39.8/step (81.4 MB/step), cut wait 25.14 ms/step
+trace bytes 1542190

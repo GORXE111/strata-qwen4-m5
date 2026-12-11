@@ -1,0 +1,21 @@
+
+===== LIVE_T1 rc=0 =====
+  strata generate: prefill 63 tokens in 1 chunks, 1482.6 ms (42.5 tok/s); experts streamed 0 (0 by DMA, host 0.0 ms), resident 0, on the CPU 0 (share 0.00); PLE 0.0 ms
+  strata metal sx_stream: 100 decode steps: hit 96.5% (l2 0.0%, pref 2.2%), miss 20.0/step (41.3 MB/step), cut wait 15.72 ms/step
+  strata metal sx_stream seg[100]: wall 56.19 ms (gpu 55.40) = enc 0.62 + com 0.00 + spin 41.48 + cut 22.28 + wait 4.26
+  strata metal sx_stream: 200 decode steps: hit 97.3% (l2 0.0%, pref 1.6%), miss 15.1/step (30.9 MB/step), cut wait 11.65 ms/step
+  strata metal sx_stream seg[200]: wall 49.83 ms (gpu 49.07) = enc 0.57 + com 0.00 + spin 36.87 + cut 7.59 + wait 4.24
+  strata metal sx_stream: 300 decode steps: hit 97.1% (l2 0.0%, pref 1.8%), miss 16.7/step (34.6 MB/step), cut wait 13.34 ms/step
+  strata metal sx_stream seg[300]: wall 55.81 ms (gpu 55.04) = enc 0.57 + com 0.00 + spin 34.04 + cut 16.74 + wait 3.87
+  decode                   300 tokens in 16312.8 ms  ->  18.39 tok/s
+  prefill                  63 tokens in 1482.8 ms  ->  42.49 tok/s  (time to first token 4447.1 ms)
+
+===== KPROF_T1 rc=0 =====
+  strata generate: prefill 63 tokens in 1 chunks, 1499.2 ms (42.0 tok/s); experts streamed 0 (0 by DMA, host 0.0 ms), resident 0, on the CPU 0 (share 0.00); PLE 0.0 ms
+  decode                   60 tokens in 3563.5 ms  ->  16.84 tok/s
+  prefill                  63 tokens in 1499.2 ms  ->  42.02 tok/s  (time to first token 4443.1 ms)
+
+===== STEPPROF_T1 rc=0 =====
+  strata generate: prefill 63 tokens in 1 chunks, 1493.6 ms (42.2 tok/s); experts streamed 0 (0 by DMA, host 0.0 ms), resident 0, on the CPU 0 (share 0.00); PLE 0.0 ms
+  decode                   60 tokens in 4209.5 ms  ->  14.25 tok/s
+  prefill                  63 tokens in 1493.6 ms  ->  42.18 tok/s  (time to first token 4505.5 ms)

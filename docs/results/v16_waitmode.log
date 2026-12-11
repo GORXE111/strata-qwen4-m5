@@ -1,0 +1,4 @@
+EVENT#0: ['17.75'] | 300 decode steps: hit 97.1% (l2 0.0%, pref 1.8%), miss 16.7/step (34.6 MB/step), cut wait 12.96 ms/step || wall 60.35 ms (gpu 59.58) = enc 0.57 + com 0.00 + spin 38.58 + cut 15.98 + wait 4.61
+SPIN#0: ['17.67'] | 300 decode steps: hit 97.1% (l2 0.0%, pref 1.8%), miss 16.7/step (34.5 MB/step), cut wait 12.51 ms/step || wall 63.29 ms (gpu 62.57) = enc 0.54 + com 0.00 + spin 41.49 + cut 15.10 + wait 5.54
+EVENT#1: ['19.36'] | 300 decode steps: hit 97.1% (l2 0.0%, pref 1.8%), miss 16.7/step (34.5 MB/step), cut wait 13.47 ms/step || wall 54.53 ms (gpu 53.83) = enc 0.52 + com 0.00 + spin 32.94 + cut 16.73 + wait 3.72
+SPIN#1: ['17.69'] | 300 decode steps: hit 97.1% (l2 0.0%, pref 1.8%), miss 16.7/step (34.5 MB/step), cut wait 12.56 ms/step || wall 64.34 ms (gpu 63.61) = enc 0.56 + com 0.00 + spin 42.48 + cut 15.04 + wait 5.63

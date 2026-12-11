@@ -1,0 +1,32 @@
+[
+  {
+    "id": "chart1_bar",
+    "path": "~/llm/bench/official_qwen4_suite/vision_charts/chart1_bar.png",
+    "question": "Look at the bar chart. What is the exact difference between the highest throughput value and the lowest throughput value? Put ONLY the final integer inside \\boxed{}.",
+    "answer": "64"
+  },
+  {
+    "id": "chart2_line",
+    "path": "~/llm/bench/official_qwen4_suite/vision_charts/chart2_line.png",
+    "question": "According to the line chart, in which exact year did Model B first achieve a higher score than Model A? Put ONLY the 4-digit year inside \\boxed{}.",
+    "answer": "2023"
+  },
+  {
+    "id": "chart3_grouped",
+    "path": "~/llm/bench/official_qwen4_suite/vision_charts/chart3_grouped.png",
+    "question": "From the grouped bar chart, what is the combined total revenue ($M) of North America and Europe in Q3? Put ONLY the final integer inside \\boxed{}.",
+    "answer": "305"
+  },
+  {
+    "id": "chart4_hbar",
+    "path": "~/llm/bench/official_qwen4_suite/vision_charts/chart4_hbar.png",
+    "question": "Based on the GPU Memory Breakdown chart, what percentage of the total 12000 MiB is occupied by MoE Experts? Put ONLY the integer percentage (without % sign) inside \\boxed{}.",
+    "answer": "75"
+  },
+  {
+    "id": "chart5_stacked",
+    "path": "~/llm/bench/official_qwen4_suite/vision_charts/chart5_stacked.png",
+    "question": "According to the stacked bar chart, what is the total end-to-end latency (CPU + GPU + Network, in ms) for Node 3? Put ONLY the final integer inside \\boxed{}.",
+    "answer": "113"
+  }
+]

@@ -1,0 +1,16 @@
+strata-qwen4-m5 — third-party notices
+
+1. Strata engine (engine/, bin/strata, runtime/metal/)
+   https://github.com/Niko1221/Strata — MIT License, Copyright (c) 2026 Niko1221 and the Strata contributors.
+   This repository contains a modified copy (see patches/m5-16gb-v16.patch and docs/PLAN-balanced192k-turbo.md).
+   The upstream license text is kept at engine/LICENSE.
+
+2. Model weights (Hugging Face companion repo; not stored in this git repository)
+   - Qwen/Qwen4-35B-A3B — Apache License 2.0 (base model).
+   - strata-engine/Qwen4-35B-A3B-Strata — Apache License 2.0 (Balanced .strata experts, PLE, pack, vision projector).
+   - RadixArk/Qwen4-35B-A3B-Dflash2 — Apache License 2.0 (DFlash2 drafter; repacked here as a Q4_0 pack with a 40K draft vocabulary).
+   Modified files: metal/balanced/Balanced-rot-q5_0.gguf (dense weights re-quantized to Q5_0 with a Q6_K LM head, Hadamard-rotated),
+   dflash2/qwen4-dflash2-q4_0.pack, dflash2/qwen4_draft_vocab_40k.bin, Qwen4-35B-A3B-Balanced.strata.sxhot (hot-expert profile).
+
+3. Benchmarks referenced by bench/official_suite (datasets are NOT redistributed; fetch_datasets.py downloads them)
+   GPQA Diamond, AIME 2025, LiveCodeBench, LiveBench — each under its own license and terms.

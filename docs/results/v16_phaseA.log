@@ -1,0 +1,28 @@
+=== A_S6_C72 === vram=531 dswap=37232 | code  18.9 (115/172) | edit  26.0 (215/230) | zh  18.2 (95/187) | math  27.3 (458/514) | PF4K 267.2 needle=True gt70=True
+   SX: strata metal sx_stream: 500 decode steps: hit 93.4% (l2 0.0%, pref 4.8%), miss 47.1/step (93.9 MB/step), cut wait 28.38 ms/step
+   SX: strata metal sx_stream seg[500]: wall 125.03 ms (gpu 124.08) = enc 0.84 + com 0.00 + spin 156.45 + cut 99.93 + wait 11.62
+=== A_S7_C65 === vram=532 dswap=54488 | code  20.2 (121/197) | edit  24.4 (217/239) | zh  18.5 (100/202) | math  27.4 (478/561) | PF4K 258.0 needle=True gt70=True
+   SX: strata metal sx_stream: 400 decode steps: hit 93.1% (l2 0.0%, pref 5.2%), miss 51.5/step (102.4 MB/step), cut wait 30.23 ms/step
+   SX: strata metal sx_stream seg[400]: wall 127.37 ms (gpu 126.35) = enc 0.68 + com 0.00 + spin 88.52 + cut 26.31 + wait 11.05
+   PARITY vs A_S6_C72: {'code': True, 'edit': True, 'zh': True, 'math': True}
+=== A_S7_C72 === vram=531 dswap=39136 | code  19.8 (116/175) | edit  27.6 (217/232) | zh  18.8 (98/183) | math  26.6 (468/539) | PF4K 257.1 needle=True gt70=True
+   SX: strata metal sx_stream: 400 decode steps: hit 93.1% (l2 0.0%, pref 5.2%), miss 48.5/step (96.2 MB/step), cut wait 29.78 ms/step
+   SX: strata metal sx_stream seg[400]: wall 115.64 ms (gpu 114.56) = enc 0.71 + com 0.00 + spin 87.84 + cut 32.15 + wait 9.99
+   PARITY vs A_S6_C72: {'code': True, 'edit': True, 'zh': True, 'math': True}
+=== A_S8_C65 === vram=531 dswap=28260 | code  18.0 (120/203) | edit  24.3 (215/235) | zh  18.1 (102/203) | math  29.0 (484/570) | PF4K 260.1 needle=True gt70=True
+   SX: strata metal sx_stream: 400 decode steps: hit 93.1% (l2 0.0%, pref 5.2%), miss 51.7/step (103.0 MB/step), cut wait 35.23 ms/step
+   SX: strata metal sx_stream seg[400]: wall 123.07 ms (gpu 122.03) = enc 0.68 + com 0.00 + spin 84.29 + cut 27.28 + wait 9.98
+   PARITY vs A_S6_C72: {'code': True, 'edit': True, 'zh': True, 'math': True}
+=== A_S8_C72 === vram=532 dswap=52836 | code  18.2 (115/176) | edit  25.6 (215/247) | zh  18.1 (97/195) | math  28.6 (475/539) | PF4K 263.8 needle=True gt70=True
+   SX: strata metal sx_stream: 400 decode steps: hit 93.1% (l2 0.0%, pref 5.3%), miss 49.7/step (98.7 MB/step), cut wait 30.31 ms/step
+   SX: strata metal sx_stream seg[400]: wall 109.02 ms (gpu 108.04) = enc 0.66 + com 0.00 + spin 79.71 + cut 34.41 + wait 8.85
+   PARITY vs A_S6_C72: {'code': True, 'edit': True, 'zh': True, 'math': True}
+=== A_S6_C60 === vram=532 dswap=54384 | code  18.7 (120/200) | edit  25.8 (217/236) | zh  16.6 (98/241) | math  27.3 (473/547) | PF4K 244.7 needle=True gt70=True
+   SX: strata metal sx_stream: 400 decode steps: hit 93.2% (l2 0.0%, pref 5.2%), miss 51.8/step (102.9 MB/step), cut wait 32.17 ms/step
+   SX: strata metal sx_stream seg[400]: wall 126.38 ms (gpu 125.35) = enc 0.71 + com 0.00 + spin 95.47 + cut 34.10 + wait 10.78
+   PARITY vs A_S6_C72: {'code': True, 'edit': True, 'zh': True, 'math': True}
+=== A_S6_C72b === vram=531 dswap=52796 | code  19.3 (115/172) | edit  24.4 (211/224) | zh  18.6 (93/185) | math  26.9 (458/514) | PF4K 251.9 needle=True gt70=True
+   SX: strata metal sx_stream: 500 decode steps: hit 93.5% (l2 0.0%, pref 4.7%), miss 46.0/step (91.7 MB/step), cut wait 27.57 ms/step
+   SX: strata metal sx_stream seg[500]: wall 124.34 ms (gpu 123.10) = enc 0.81 + com 0.00 + spin 87.22 + cut 24.82 + wait 10.63
+   PARITY vs A_S6_C72: {'code': True, 'edit': True, 'zh': True, 'math': True}
+DONE

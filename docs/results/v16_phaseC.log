@@ -1,0 +1,65 @@
+=== PART 1: BITWISE PARITY (T=6 follow, 120t) ===
+  Q8R2 vs BASE: KL=0.00000000 | Top1=100.00% | max_dLP=0.0000000 | n=119
+  Q8R4 vs BASE: KL=0.00000000 | Top1=100.00% | max_dLP=0.0000000 | n=119
+  Q8R2_T1 vs BASE: KL=0.00000000 | Top1=100.00% | max_dLP=0.0000000 | n=119
+  Q8R4_T1 vs BASE: KL=0.00000000 | Top1=100.00% | max_dLP=0.0000000 | n=119
+  RCAT vs BASE: KL=0.00000000 | Top1=100.00% | max_dLP=0.0000000 | n=119
+
+=== PART 1b: BITWISE PARITY (T=1 plain decode, 60t) ===
+  Q8R2_T1 vs BASE: KL=0.00000000 | Top1=100.00% | max_dLP=0.0000000 | n=59
+  Q8R4_T1 vs BASE: KL=0.00000000 | Top1=100.00% | max_dLP=0.0000000 | n=59
+  RCAT vs BASE: KL=0.00000000 | Top1=100.00% | max_dLP=0.0000000 | n=59
+
+=== PART 2: KPROF T6 ===
+--- T6 BASE rc=0
+   strata metal kprof: window T6, 1033 dispatches, GPU 93.416 ms; classes alone (serialized) sum 81.764 ms:
+   strata metal kprof:    2.936 ms   3.6%  gr_down_q8_8_8 hc_ffn_down.weight x40
+   strata metal kprof:    2.932 ms   3.6%  gr_down_q8_8_8 hc_attn_down.weight x40
+   strata metal kprof:    2.008 ms   2.5%  gemv_0_32_1_4_1 ffn_gate_inp.weight x79
+   strata metal kprof:    0.535 ms   0.7%  gemvc_8_32_1_4 attn_k.weight x10
+   strata metal kprof:    0.502 ms   0.6%  gemv_0_32_1_4_1 ffn_gate_inp_shexp.weight x40
+   strata metal kprof:    0.262 ms   0.3%  gemvc_8_32_1_4 ssm_alpha.weight x30
+   strata metal kprof:    0.081 ms   0.1%  gr_down_q8_8_8 output_hc_down.weight x1
+--- T6 Q8R2 rc=0
+   strata metal kprof: window T6, 1033 dispatches, GPU 113.788 ms; classes alone (serialized) sum 80.426 ms:
+   strata metal kprof:    2.265 ms   2.8%  gr_down_q8r_2 hc_attn_down.weight x40
+   strata metal kprof:    2.230 ms   2.8%  gr_down_q8r_2 hc_ffn_down.weight x40
+   strata metal kprof:    2.218 ms   2.8%  gemv_0_32_1_4_1 ffn_gate_inp.weight x79
+   strata metal kprof:    0.573 ms   0.7%  gemvc_8_32_1_4 attn_k.weight x10
+   strata metal kprof:    0.556 ms   0.7%  gemv_0_32_1_4_1 ffn_gate_inp_shexp.weight x40
+   strata metal kprof:    0.264 ms   0.3%  gemvc_8_32_1_4 ssm_alpha.weight x30
+   strata metal kprof:    0.065 ms   0.1%  gr_down_q8r_2 output_hc_down.weight x1
+--- T6 Q8R4 rc=0
+   strata metal kprof: window T6, 1033 dispatches, GPU 89.199 ms; classes alone (serialized) sum 77.735 ms:
+   strata metal kprof:    3.227 ms   4.2%  gr_down_q8r_4 hc_attn_down.weight x40
+   strata metal kprof:    3.162 ms   4.1%  gr_down_q8r_4 hc_ffn_down.weight x40
+   strata metal kprof:    1.918 ms   2.5%  gemv_0_32_1_4_1 ffn_gate_inp.weight x79
+   strata metal kprof:    0.530 ms   0.7%  gemvc_8_32_1_4 attn_k.weight x10
+   strata metal kprof:    0.501 ms   0.6%  gemv_0_32_1_4_1 ffn_gate_inp_shexp.weight x40
+   strata metal kprof:    0.224 ms   0.3%  gemvc_8_32_1_4 ssm_alpha.weight x30
+   strata metal kprof:    0.075 ms   0.1%  gr_down_q8r_4 output_hc_down.weight x1
+--- T6 RCAT rc=0
+   strata metal kprof: window T6, 994 dispatches, GPU 84.214 ms; classes alone (serialized) sum 73.145 ms:
+   strata metal kprof:    2.682 ms   3.7%  gr_down_q8_8_8 hc_attn_down.weight x40
+   strata metal kprof:    2.680 ms   3.7%  gr_down_q8_8_8 hc_ffn_down.weight x40
+   strata metal kprof:    1.519 ms   2.1%  gemvc_0_32_1_4 ffn_gate_inp.weight x39
+   strata metal kprof:    0.482 ms   0.7%  gemvc_8_32_1_4 attn_k.weight x10
+   strata metal kprof:    0.462 ms   0.6%  gemv_0_32_1_4_1 ffn_gate_inp_shexp.weight x40
+   strata metal kprof:    0.224 ms   0.3%  gemvc_8_32_1_4 ssm_alpha.weight x30
+   strata metal kprof:    0.067 ms   0.1%  gr_down_q8_8_8 output_hc_down.weight x1
+   strata metal kprof:    0.026 ms   0.0%  gemv_0_32_1_4_1 ffn_gate_inp.weight x1
+--- T6 BASE2 rc=0
+   strata metal kprof: window T6, 1033 dispatches, GPU 78.543 ms; classes alone (serialized) sum 70.938 ms:
+   strata metal kprof:    2.676 ms   3.8%  gr_down_q8_8_8 hc_attn_down.weight x40
+   strata metal kprof:    2.670 ms   3.8%  gr_down_q8_8_8 hc_ffn_down.weight x40
+   strata metal kprof:    1.738 ms   2.5%  gemv_0_32_1_4_1 ffn_gate_inp.weight x79
+   strata metal kprof:    0.483 ms   0.7%  gemvc_8_32_1_4 attn_k.weight x10
+   strata metal kprof:    0.462 ms   0.7%  gemv_0_32_1_4_1 ffn_gate_inp_shexp.weight x40
+   strata metal kprof:    0.226 ms   0.3%  gemvc_8_32_1_4 ssm_alpha.weight x30
+   strata metal kprof:    0.066 ms   0.1%  gr_down_q8_8_8 output_hc_down.weight x1
+
+=== PART 3: KPROF T1 ===
+--- T1 BASE rc=0 (0 kprof lines)
+--- T1 Q8R2_T1 rc=0 (0 kprof lines)
+--- T1 Q8R4_T1 rc=0 (0 kprof lines)
+DONE
